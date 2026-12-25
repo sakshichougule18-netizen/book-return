@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings &mdash; BookBridge</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Profile &amp; Account Settings</h1>
+        <p>Keep your campus contact details and password up to date.</p>
+      </div>
+      <a href="/dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:24px;">
+      <div class="card">
+        <h2 style="font-family:var(--font-serif); margin:0 0 16px;">Personal Information</h2>
+        <div id="profileAlert" class="alert"></div>
+        <form id="profileForm" class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="profEmail">Email (Read-Only)</label>
+            <input type="email" id="profEmail" class="input" disabled>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profFullName">Full Name</label>
+            <input type="text" id="profFullName" class="input" required>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="profDepartment">Department</label>
+              <input type="text" id="profDepartment" class="input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profSemester">Semester</label>
+              <select id="profSemester" class="select">
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profPhone">Phone / Campus Contact</label>
+            <input type="text" id="profPhone" class="input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="profBio">Short Bio</label>
+            <textarea id="profBio" class="textarea" style="min-height:80px;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="font-family:var(--font-serif); margin:0 0 16px;">Change Password</h2>
+        <div id="passwordAlert" class="alert"></div>
+        <form id="passwordForm" class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="currentPassword">Current Password</label>
+            <input type="password" id="currentPassword" class="input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newPassword">New Password (min 6 chars)</label>
+            <input type="password" id="newPassword" class="input" minlength="6" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirmNewPassword">Confirm New Password</label>
+            <input type="password" id="confirmNewPassword" class="input" minlength="6" required>
+          </div>
+          <button type="submit" class="btn btn-accent" id="savePasswordBtn">Update Password</button>
+        </form>
+
+        <div class="demo-box" style="margin-top:24px;">
+          <strong>Account Role:</strong> <span id="profRole">-</span><br>
+          <strong>Member Since:</strong> <span id="profCreated">-</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

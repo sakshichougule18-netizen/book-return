@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard &mdash; BookBridge</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1 id="welcomeHeading">My Dashboard</h1>
+        <p id="welcomeSub">Manage your listed textbooks, incoming swap requests, and notifications.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="/requests.html" class="btn btn-outline">View All Requests</a>
+        <a href="/add-book.html" class="btn btn-primary">+ List a New Book</a>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-tile">
+        <strong id="dashTotalBooks">0</strong>
+        <span>My Listed Books</span>
+      </div>
+      <div class="stat-tile">
+        <strong id="dashAvailableBooks">0</strong>
+        <span>Currently Available</span>
+      </div>
+      <div class="stat-tile">
+        <strong id="dashPendingReceived">0</strong>
+        <span>Incoming Requests</span>
+      </div>
+      <div class="stat-tile">
+        <strong id="dashPendingSent">0</strong>
+        <span>Sent Requests</span>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2 class="section-title">My Book Listings</h2>
+    </div>
+
+    <div id="myBooksContainer" style="margin-bottom:38px;">
+      <div class="card">Loading your listings...</div>
+    </div>
+
+    <div class="section-header">
+      <h2 class="section-title">Recent Activity &amp; Notifications</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="dashMarkAllReadBtn">Mark All Read</button>
+    </div>
+
+    <div id="dashNotificationsContainer">
+      <div class="card">Loading notifications...</div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookBridge &mdash; Used Book Exchange Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <div class="hero-eyebrow">Campus Textbook Exchange</div>
+            <h1>Pass on your textbooks. Discover what you need next semester.</h1>
+            <p>
+              Connect directly with fellow students to swap, buy, or share used engineering, science,
+              and humanities textbooks at student-friendly prices.
+            </p>
+            <div class="hero-cta">
+              <a href="#catalog" class="btn btn-primary">Explore Available Books</a>
+              <a href="/add-book.html" class="btn btn-accent">List a Book for Exchange</a>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-tile">
+              <strong id="statAvailable">--</strong>
+              <span>Books Available</span>
+            </div>
+            <div class="stat-tile">
+              <strong id="statExchanged">--</strong>
+              <span>Completed Exchanges</span>
+            </div>
+            <div class="stat-tile">
+              <strong id="statCategories">--</strong>
+              <span>Academic Categories</span>
+            </div>
+            <div class="stat-tile">
+              <strong>Zero Fees</strong>
+              <span>Direct Student Swaps</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="catalog">
+      <div class="filter-panel">
+        <form id="filterForm" class="filter-grid">
+          <div class="form-group">
+            <label class="form-label" for="searchQuery">Search Books</label>
+            <input type="text" id="searchQuery" class="input" placeholder="Search by title, author, or subject...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="filterCategory">Category</label>
+            <select id="filterCategory" class="select">
+              <option value="ALL">All Categories</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="filterSemester">Semester</label>
+            <select id="filterSemester" class="select">
+              <option value="ALL">All Semesters</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="filterCondition">Condition</label>
+            <select id="filterCondition" class="select">
+              <option value="ALL">Any Condition</option>
+              <option value="NEW">Brand New</option>
+              <option value="LIKE_NEW">Like New</option>
+              <option value="GOOD">Good</option>
+              <option value="FAIR">Fair</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sortOrder">Sort By</label>
+            <select id="sortOrder" class="select">
+              <option value="newest">Newest Listed</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="title">Title (A&ndash;Z)</option>
+            </select>
+          </div>
+
+          <div>
+            <button type="button" id="resetFiltersBtn" class="btn btn-outline">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Available Textbooks</h2>
+        <span class="results-count" id="resultsCount">Loading books...</span>
+      </div>
+
+      <div class="books-grid" id="booksGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/browse.js"></script>
+</body>
+</html>

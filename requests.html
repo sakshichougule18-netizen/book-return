@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exchange Requests &mdash; BookBridge</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main class="container page-section">
+    <div class="page-header">
+      <div>
+        <h1>Exchange Requests</h1>
+        <p>Respond to incoming requests for your books and track requests you sent.</p>
+      </div>
+      <a href="/index.html" class="btn btn-outline">Browse More Books</a>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="received" id="tabReceivedBtn">
+        Received Requests <span id="receivedCountBadge"></span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="sent" id="tabSentBtn">
+        Sent Requests <span id="sentCountBadge"></span>
+      </button>
+    </div>
+
+    <div id="requestsContainer">
+      <div class="card">Loading requests...</div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/requests.js"></script>
+</body>
+</html>
